@@ -1,7 +1,14 @@
 repos:
-  - repo: https://github.com/ansible/ansible-lint.git
-    rev: v6.16.1
+  - repo: local
     hooks:
       - id: ansible-lint
+        name: Ansible-lint
+        entry: ansible-lint -v --force-color
+        language: python
+        language_version: python3.11
+        pass_filenames: false
+        always_run: true
         additional_dependencies:
-          - ansible
+          - ansible-lint==6.16.1
+          - ansible==8.7.0
+          - ruamel.yaml<0.18
