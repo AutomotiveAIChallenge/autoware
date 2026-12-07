@@ -33,12 +33,6 @@ RUN --mount=type=ssh \
   && DEBIAN_FRONTEND=noninteractive rosdep install -y --ignore-src --from-paths src --rosdistro "$ROS_DISTRO" \
   && apt-get autoremove -y && apt-get clean -y && rm -rf /var/lib/apt/lists/* "$HOME"/.cache
 
-# Exclude packages that aichallenge-racingkart does not use and that no longer
-# build against the current ROS 2 Humble binaries.
-# - system_monitor: relies on rclcpp/rclcpp.hpp being included through
-#   diagnostic_updater/diagnostic_updater.hpp, which diagnostic_updater 4.0.7 dropped.
-RUN touch src/universe/autoware.universe/system/system_monitor/COLCON_IGNORE
-
 # Install additional apt and pip dependencies
 RUN set -eux; \
   clean_packages=$(grep -vE '^\s*#' packages.txt | sed '/^\s*$/d' || true); \
